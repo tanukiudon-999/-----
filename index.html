@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>からだのめぐりチェック</title>
+
+<style>
+body {
+  font-family: "Hiragino Mincho ProN", serif;
+  background-color: #f2ede7;
+  color: #3a3a3a;
+  margin: 0;
+  padding: 20px;
+  line-height: 2;
+  letter-spacing: 0.05em;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 25px;
+  letter-spacing: 0.08em;
+  font-weight: normal;
+}
+
+.hero-img {
+  width: 100%;
+  border-radius: 12px;
+  margin: 20px 0 30px;
+}
+
+.question {
+  margin-bottom: 30px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background-color: #b09a86;
+  border: none;
+  color: white;
+  font-size: 15px;
+  border-radius: 10px;
+  margin-top: 30px;
+}
+
+.result {
+  margin-top: 40px;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  display: none;
+}
+
+.link-btn {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  padding: 12px;
+  background: #a68a75;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>いまの“めぐり”の状態をみてみる</h1>
+
+<p>
+日々の中でふと感じる違和感は、<br>
+からだからの静かなサインかもしれません。
+</p>
+
+<img src="tea.jpg" class="hero-img">
+
+<!-- 質問 -->
+<div class="question">
+<p>Q1. むくみやすいと感じることがある</p>
+<input type="radio" name="q1" value="yes"> はい
+<input type="radio" name="q1" value="no"> いいえ
+</div>
+
+<div class="question">
+<p>Q2. 食後、重たさや眠気を感じやすい</p>
+<input type="radio" name="q2" value="yes"> はい
+<input type="radio" name="q2" value="no"> いいえ
+</div>
+
+<div class="question">
+<p>Q3. なんとなく、からだがだるく感じる日が続いている</p>
+<input type="radio" name="q3" value="yes"> はい
+<input type="radio" name="q3" value="no"> いいえ
+</div>
+
+<div class="question">
+<p>Q4. 頭が重く、すっきりしない感覚がある</p>
+<input type="radio" name="q4" value="yes"> はい
+<input type="radio" name="q4" value="no"> いいえ
+</div>
+
+<div class="question">
+<p>Q5. 胃が重たい・張るように感じることがある</p>
+<input type="radio" name="q5" value="yes"> はい
+<input type="radio" name="q5" value="no"> いいえ
+</div>
+
+<button onclick="checkResult()">結果をみる</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+function checkResult() {
+  let score = 0;
+
+  for (let i = 1; i <= 5; i++) {
+    const q = document.querySelector('input[name="q'+i+'"]:checked');
+    if (!q) {
+      alert("すべての質問に答えてください");
+      return;
+    }
+    if (q.value === "yes") score++;
+  }
+
+  const resultDiv = document.getElementById("result");
+
+  if (score >= 3) {
+    resultDiv.innerHTML = `
+    <h2>内側に余分なものがたまりやすく、流れが滞りやすい状態かもしれません</h2>
+    <p>
+    からだの中に重たさを感じやすく、<br>
+    むくみやだるさとして現れることがあります。
+    </p>
+    <p>
+    無理に変えようとせず、<br>
+    少しずつ流れを意識してみてください。
+    </p>
+
+    <p><strong>そんなときに</strong><br>
+    内側に目を向ける時間に
+    </p>
+
+    <a class="link-btn" href="https://your-base-link.com" target="_blank">
+    foo/no banka（晩夏）を見る
+    </a>
+    `;
+  } else if (score >= 1) {
+    resultDiv.innerHTML = `
+    <h2>大きな滞りはないものの、少し流れがゆらぎやすい状態です</h2>
+    <p>
+    日々の変化の中で、<br>
+    内側のバランスは静かに揺らぎます。
+    </p>
+    <p>
+    気づいたときに、<br>
+    やさしく整えていくことを大切に。
+    </p>
+
+    <p><strong>そんなときに</strong><br>
+    ゆらぎやすいときに
+    </p>
+
+    <a class="link-btn" href="https://your-base-link.com" target="_blank">
+    foo/no banka（晩夏）を見る
+    </a>
+    `;
+  } else {
+    resultDiv.innerHTML = `
+    <h2>穏やかにめぐっている状態です</h2>
+    <p>
+    大きな不調はなく、<br>
+    比較的すっきりと過ごせているかもしれません。
+    </p>
+    <p>
+    今の状態を保つように、<br>
+    無理のない範囲で意識を向けてみてください。
+    </p>
+
+    <p><strong>そんなときに</strong><br>
+    日々にそっと寄り添うように
+    </p>
+
+    <a class="link-btn" href="https://fooaromaherb.base.shop/" target="_blank">
+    foo/no banka（晩夏）を見る
+    </a>
+    `;
+  }
+
+  resultDiv.style.display = "block";
+}
+</script>
+
+</body>
